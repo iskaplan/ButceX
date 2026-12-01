@@ -68,3 +68,7 @@
 
 - **Varsayılan Cüzdanlar:** Uygulama ilk açıldığında test edebilmeniz için otomatik olarak **Nakit Cüzdan (3.500 $)** ve **Banka Hesabı (7.000 $)** oluşturur.
 - **Verileri Sıfırlama:** Tüm test verilerini silip uygulamayı ilk kez açıyormuş gibi görmek için tarayıcıda **`F12` (İncele) $\rightarrow$ Application $\rightarrow$ Local Storage** bölümünden `butcex_verileri` anahtarını silebilir ve sayfayı yenileyebilirsiniz.
+
+---
+
+Drive Link: https://drive.google.com/drive/folders/1RuvDwFMglHM8Dc6kL1_jH4huqdKUcz_h?usp=drive_link
