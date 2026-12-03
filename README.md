@@ -28,7 +28,7 @@
 - [x] **Hafta 3:** Mobil uyumluluk (Responsive), Sidebar yerleşimi ve Pre-Footer / Sticky Footer düzeni
 - [x] **Hafta 4:** Çoklu cüzdan veri modelinin (`localStorage`) kurgulanması, dinamik cüzdan ekleme, seçme ve silme
 - [x] **Hafta 5:** Gelir/gider filtreleme, işlem silme ve detaylı işlem yönetimi
-- [ ] **Hafta 6:** Oturum durumu kontrolü, cüzdan bazlı detaylı raporlama ve veri doğrulama
+- [x] **Hafta 6:** Oturum durumu kontrolü, cüzdan bazlı detaylı raporlama ve veri doğrulama
 - [ ] **Hafta 7:** Harici finans API entegrasyonu ile Sidebar üzerinden canlı USD, EUR ve Gram Altın takibi
 - [ ] **Hafta 8:** Harcama analitiği, kategori dağılım grafikleri ve kullanıcı deneyimi (UX) iyileştirmeleri
 - [ ] **Hafta 9:** Son testler, hata ayıklama, GitHub Pages yayını ve proje sunumu
