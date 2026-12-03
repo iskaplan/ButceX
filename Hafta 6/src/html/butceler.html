@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bütçeler</title>
+    <link rel="stylesheet" href="../css/still.css">
+    <script src="../js/app.js" defer></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Bütçe<span class="logo-x">X</span></div>
+        <ul class="navbar-links">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="butce_ekle.html">Harcama Ekle</a></li>
+            <li><a href="butceler.html" class="active">Bütçeler</a></li>
+        </ul>
+        <div style="display: flex; align-items: center; gap: 20px;">
+            <ul class="navbar-links" id="nav-auth-alani">
+                <li><a href="giris.html">Giriş Yap</a></li>
+                <li><a href="kayit.html">Kayıt Ol</a></li>
+            </ul>
+            <button id="tema-butonu" class="tema-btn" onclick="temaDegistir()" title="Temayı Değiştir">🌙</button>
+        </div>
+    </nav>
+    
+    <div class="app-layout">
+
+        <!-- SOL PANEL (SIDEBAR) -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Cüzdanlarım</h3>
+                
+                <!--  Dinamik Cüzdan Listesi JS -->
+                <div class="cuzdan-listesi" id="sidebar-cuzdan-listesi"></div>
+
+                <!-- Yeni Cüzdan Ekleme Formu -->
+                <form id="cuzdan-ekle-form" class="cuzdan-ekle-form">
+                    <input type="text" id="yeni-cuzdan-adi" placeholder="Yeni Cüzdan Adı" required >
+                    <input type="number" id="yeni-cuzdan-bakiye" placeholder="Başlangıç Bakiyesi ($)" required >
+                    <button type="submit" class="btn-primary" >+ Cüzdan Ekle</button>
+                </form>
+            </div>
+
+            
+            <div class="sidebar-section piyasa-kutusu">
+                <div class="piyasa-header">
+                    <h3 class="sidebar-title">Canlı Piyasa</h3>
+                    <span class="canli-rozet">● CANLI</span>
+                </div>
+                <div class="kur-kartlari">
+                    <div class="kur-card">
+                        <span class="kur-ad">USD / TRY</span>
+                        <span class="kur-deger" id="usd-kuru">-- ₺</span>
+                    </div>
+                    <div class="kur-card">
+                        <span class="kur-ad">EUR / TRY</span>
+                        <span class="kur-deger" id="eur-kuru">-- ₺</span>
+                    </div>
+                    <div class="kur-card">
+                        <span class="kur-ad">Gram Altın</span>
+                        <span class="kur-deger" id="altin-kuru">-- ₺</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- SAĞ ANA İÇERİK -->
+        <main class="main-content">
+
+            <!-- 1. GENEL ÖZET (Tüm Cüzdanların Toplamı) -->
+            <div class="dashboard-wrapper">
+                <h2>Genel Özet (Tüm Cüzdanlar)</h2><br>
+                <div class="ozet-kutu">
+                    <div class="card mini-card">
+                        <span class="etiket">Toplam Gelir</span>
+                        <strong class="gelir-yazi" id="genel-gelir">0 $</strong>
+                    </div>
+                    <div class="card mini-card">
+                        <span class="etiket">Toplam Gider</span>
+                        <strong class="gider-yazi" id="genel-gider">0 $</strong>
+                    </div>
+                    <div class="card mini-card">
+                        <span class="etiket">Genel Bakiye</span>
+                        <strong class="bakiye-yazi" id="genel-bakiye">0 $</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. TEKİL CÜZDAN ŞABLONU (Seçilen Cüzdana Göre Dinamik Değişir) -->
+            <div class="cuzdan">
+                <div class="dashboard-wrapper">
+                    <h2 id="secili-cuzdan-baslik">Cüzdan Seçilmedi</h2><br>
+                    <div class="ozet-kutu">
+                        <div class="card mini-card">
+                            <span class="etiket">Cüzdan Geliri</span>
+                            <strong class="gelir-yazi" id="cuzdan-gelir">0 $</strong>
+                        </div>
+                        <div class="card mini-card">
+                            <span class="etiket">Cüzdan Gideri</span>
+                            <strong class="gider-yazi" id="cuzdan-gider">0 $</strong>
+                        </div>
+                        <div class="card mini-card">
+                            <span class="etiket">Cüzdan Bakiyesi</span>
+                            <strong class="bakiye-yazi" id="cuzdan-bakiye">0 $</strong>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="tablo-ust-bar">
+                            <h2>Son İşlemler</h2>
+                            <div class="tablo-kontroller">
+                                <input type="text" id="islem-arama" class="arama-input" placeholder="İşlem veya açıklama ara...">
+
+                                <select id="islem-sirala" class="filtre-select">
+                                    <option value="varsayilan">Sıralama: Varsayılan</option>
+                                    <option value="tarih-yeni">Tarih (Yeniden Eskiye)</option>
+                                    <option value="tarih-eski">Tarih (Eskiden Yeniye)</option>
+                                    <option value="miktar-buyuk">Miktar (Büyükten Küçüğe)</option>
+                                    <option value="miktar-kucuk">Miktar (Küçükten Büyüğe)</option>
+                                </select>
+
+                                <select id="islem-filtre" class="filtre-select">
+                                    <option value="hepsi">Tüm İşlemler</option>
+                                    <option value="gelir">Sadece Gelirler (+)</option>
+                                    <option value="gider">Sadece Giderler (-)</option>
+                                    <optgroup label="Kategoriye Göre">
+                                        <option value="fatura">Fatura</option>
+                                        <option value="market">Market</option>
+                                        <option value="kira">Kira</option>
+                                        <option value="gider">Genel Gider</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="tablo-kapsayici">
+                            <table class="butce-tablo">
+                                <thead>
+                                    <tr>
+                                        <th>Tarih</th>
+                                        <th>İşlem Adı</th>
+                                        <th>Açıklama</th>
+                                        <th>Kategori</th>
+                                        <th>Tutar</th>
+                                        <th>İşlemler</th>
+                                    </tr>
+                                </thead>
+                                <!-- İşlemler 5. haftada buraya dinamik eklenecek -->
+                                <tbody id="secili-cuzdan-islemler">
+                                    <tr>
+                                        <td colspan="5" style="text-align: center; color: #94a3b8;">Bu cüzdana ait henüz işlem bulunmuyor.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+    <div id="duzenle-modal" class="modal-overlay" onclick="if(event.target === this) islemDuzenleKapat()">
+        <div class="card modal-icerik">
+            <h2>İşlemi Düzenle</h2>
+            <form id="islem-duzenle-form">
+                <input type="hidden" id="duzenle-id">
+
+                <div class="form-group">
+                    <label for="duzenle-ad">İşlem Adı</label>
+                    <input type="text" id="duzenle-ad" maxlength="30" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="duzenle-tarih">İşlem Tarihi</label>
+                    <input type="date" id="duzenle-tarih" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="duzenle-aciklama">İşlem Açıklaması</label>
+                    <input type="text" id="duzenle-aciklama" maxlength="60">
+                </div>
+
+                <div class="form-group">
+                    <label for="duzenle-kategori">Kategori</label>
+                    <select id="duzenle-kategori">
+                        <option value="gelir">Gelir</option>
+                        <option value="gider">Genel Gider</option>
+                        <option value="fatura">Fatura</option>
+                        <option value="market">Market</option>
+                        <option value="kira">Kira</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="duzenle-miktar">Miktar ($)</label>
+                    <input type="number" id="duzenle-miktar" step="0.01" required>
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Değişiklikleri Kaydet</button>
+                    <button type="button" class="btn btn-secondary" onclick="islemDuzenleKapat()">İptal</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+
+
+    
+
+    <section class="prefooter-section">
+        <div class="container prefooter">
+            <div class="prefooter-col">
+                <h4>Bütçe<span class="logo-x">X</span> Hakkında</h4>
+                <p>BütçeX, kişisel harcamalarınızı ve cüzdanlarınızı sunucuya ihtiyaç duymadan, tamamen tarayıcınız üzerinden güvenle yönetmenizi sağlayan minimalist bir FinTech platformudur.</p>
+            </div>
+            <div class="prefooter-col">
+                <h4>Geri Bildirim Yapın</h4>
+                <form class="feedback-form">         
+                    <input type="email" name="feedback_mail" placeholder="E-posta adresiniz" required>
+                    <textarea name="feedback_text" placeholder="Görüş veya önerinizi yazın..." rows="2" required></textarea>
+                    <button type="submit" class="btn btn-primary">Gönder</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <p>&copy; Bütçe Takip</p>
+    </footer>
+</body>
+</html>

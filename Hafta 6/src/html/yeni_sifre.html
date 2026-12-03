@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Şifre Yenileme</title>
+    <link rel="stylesheet" href="../css/still.css">
+    <script src="../js/app.js" defer></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Bütçe<span class="logo-x">X</span></div>
+        <ul class="navbar-links">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="butce_ekle.html">Harcama Ekle</a></li>
+            <li><a href="butceler.html">Bütçeler</a></li>
+        </ul>
+       <div style="display: flex; align-items: center; gap: 20px;">
+            <ul class="navbar-links" id="nav-auth-alani">
+                <li><a href="giris.html">Giriş Yap</a></li>
+                <li><a href="kayit.html">Kayıt Ol</a></li>
+            </ul>
+            <button id="tema-butonu" class="tema-btn" onclick="temaDegistir()" title="Temayı Değiştir">🌙</button>
+        </div>
+    </nav>
+    
+ <main class="container">
+        <div class="giris">
+            <h1>Şifre Yenile</h1><br>
+            <form id="sifre-sifirla-form">
+                <div class="form-group">
+                    <label for="sifirla-eposta">Kayıtlı E-Posta Adresi</label>
+                    <input type="email" id="sifirla-eposta" placeholder="örnek@email.com" required>
+                </div>
+
+                <!-- E-posta doğrulandıktan sonra açılacak yeni şifre alanları -->
+                <div id="yeni-sifre-alanlari" style="display: none;">
+                    <div class="form-group">
+                        <label for="sifirla-yeni-sifre">Yeni Şifre</label>
+                        <input type="password" id="sifirla-yeni-sifre" placeholder="En az 6 karakter">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sifirla-yeni-sifre-tekrar">Yeni Şifre Tekrar</label>
+                        <input type="password" id="sifirla-yeni-sifre-tekrar" placeholder="Yeni şifrenizi tekrar girin">
+                    </div>
+                </div>
+
+                <p id="sifirla-mesaj" style="color: #dc2626; font-size: 14px; margin-bottom: 10px;"></p>
+
+                <div class="giris-options">
+                    <a href="giris.html">Giriş Ekranına Dön</a>
+                </div>
+
+                <button type="submit" id="sifirla-buton" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
+                    Hesabı Doğrula
+                </button>
+            </form>
+        </div>
+    </main>
+    <section class="prefooter-section">
+        <div class="container prefooter">
+            <div class="prefooter-col">
+                <h4>Bütçe<span class="logo-x">X</span> Hakkında</h4>
+                <p>BütçeX, kişisel harcamalarınızı ve cüzdanlarınızı sunucuya ihtiyaç duymadan, tamamen tarayıcınız üzerinden güvenle yönetmenizi sağlayan minimalist bir FinTech platformudur.</p>
+            </div>
+            <div class="prefooter-col">
+                <h4>Geri Bildirim Yapın</h4>
+                <form class="feedback-form">         
+                    <input type="email" name="feedback_mail" placeholder="E-posta adresiniz" required>
+                    <textarea name="feedback_text" placeholder="Görüş veya önerinizi yazın..." rows="2" required></textarea>
+                    <button type="submit" class="btn btn-primary">Gönder</button>
+                </form>
+            </div>
+        </div>
+    </section>    
+
+
+    <footer>
+        <p>&copy; Bütçe Takip</p>
+    </footer>
+</body>
+</html>
