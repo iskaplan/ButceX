@@ -1183,3 +1183,20 @@ document.querySelectorAll(".feedback-form").forEach(form => {
         alert("Geri bildiriminiz bu tarayıcıya kaydedildi. Teşekkürler!");
     });
 });
+
+
+// E-posta doğrulama: 6 sayfadaki bütün e-posta alanlarını kontrol eder
+document.querySelectorAll('input[type="email"]').forEach(input => {
+    const kontrolEt = () => {
+        const eposta = input.value.trim();
+        if (!eposta) {
+            input.setCustomValidity("Lütfen e-posta adresinizi yazın.");
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(eposta)) {
+            input.setCustomValidity("Geçerli bir e-posta adresi girin. Örnek: ad@site.com");
+        } else {
+            input.setCustomValidity("");
+        }
+    };
+    input.addEventListener("input", kontrolEt);
+    input.form.addEventListener("click", kontrolEt, true);
+});
