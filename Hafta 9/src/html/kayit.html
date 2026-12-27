@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kayıt ol</title>
+    <link rel="stylesheet" href="../css/still.css">
+    <script src="../js/app.js" defer></script>
+</head>
+<body>
+
+   <nav class="navbar">
+        <div class="logo">Bütçe<span class="logo-x">X</span></div>
+        <ul class="navbar-links">
+            <li><a href="index.html">Ana Sayfa</a></li>
+            <li><a href="butce_ekle.html">Harcama Ekle</a></li>
+            <li><a href="butceler.html">Bütçeler</a></li>
+        </ul>
+        <div style="display: flex; align-items: center; gap: 20px;">
+            <ul class="navbar-links" id="nav-auth-alani">
+                <li><a href="giris.html">Giriş Yap</a></li>
+                <li><a href="kayit.html">Kayıt Ol</a></li>
+            </ul>
+            <button id="tema-butonu" class="tema-btn" onclick="temaDegistir()" title="Temayı Değiştir">🌙</button>
+        </div>
+    </nav>
+    <main class="container">
+        <div class="kayit">
+            <form id="kayit-form">
+                <div class="form-group">
+                    <label for="kayit-ad">Ad Soyad</label>
+                    <input type="text" id="kayit-ad" placeholder="Adınız Soyadınız" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="kayit-eposta">E-Posta Adresi</label>
+                    <input type="email" id="kayit-eposta" placeholder="örnek@email.com" autocomplete="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="kayit-sifre">Şifre</label>
+                    <div class="sifre-kutu">
+                        <input type="password" id="kayit-sifre" placeholder="En az 8 karakter, harf ve rakam" autocomplete="new-password" required>
+                        <button type="button" class="sifre-goster-btn" data-hedef="kayit-sifre" aria-label="Şifreyi göster" title="Şifreyi göster">👁</button>
+                    </div>
+                    <div class="sifre-guc">
+                        <div class="sifre-guc-cubuk"><span id="kayit-sifre-guc-dolgu"></span></div>
+                        <small id="kayit-sifre-guc-yazi" class="sifre-guc-yazi">En az 8 karakter, en az bir harf ve bir rakam</small>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="kayit-sifre-tekrar">Şifre Tekrar</label>
+                    <div class="sifre-kutu">
+                        <input type="password" id="kayit-sifre-tekrar" placeholder="Şifrenizi tekrar girin" autocomplete="new-password" required>
+                        <button type="button" class="sifre-goster-btn" data-hedef="kayit-sifre-tekrar" aria-label="Şifreyi göster" title="Şifreyi göster">👁</button>
+                    </div>
+                </div>
+
+                <!--  Şifre sıfırlama için güvenlik sorusu -->
+                <div class="form-group">
+                    <label for="kayit-guvenlik-soru">Güvenlik Sorusu</label>
+                    <select id="kayit-guvenlik-soru" required>
+                        <option value="">Bir soru seçin...</option>
+                        <option value="ilk-evcil">İlk evcil hayvanınızın adı nedir?</option>
+                        <option value="dogum-sehri">Annenizin doğduğu şehir neresidir?</option>
+                        <option value="ilkokul">İlkokul öğretmeninizin soyadı nedir?</option>
+                        <option value="ilk-araba">İlk arabanızın modeli nedir?</option>
+                        <option value="cocukluk-arkadasi">Çocukluk arkadaşınızın adı nedir?</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="kayit-guvenlik-cevap">Güvenlik Sorusunun Cevabı</label>
+                    <input type="text" id="kayit-guvenlik-cevap" placeholder="Şifrenizi unutursanız bu cevap istenecek" autocomplete="off" required>
+                </div>
+
+                <p id="kayit-hata" style="color: #dc2626; font-size: 14px; margin-bottom: 10px;"></p>
+
+                <div class="kayit-options"> 
+                    <a href="giris.html">Hesabın Var Mı?</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Kayıt Ol</button>
+            </form>    
+        </div>
+    </main>
+
+    <section class="prefooter-section">
+        <div class="container prefooter">
+            <div class="prefooter-col">
+                <h4>Bütçe<span class="logo-x">X</span> Hakkında</h4>
+                <p>BütçeX, kişisel harcamalarınızı ve cüzdanlarınızı sunucuya ihtiyaç duymadan, tamamen tarayıcınız üzerinden güvenle yönetmenizi sağlayan minimalist bir FinTech platformudur.</p>
+            </div>
+            <div class="prefooter-col">
+                <h4>Geri Bildirim Yapın</h4>
+                <form class="feedback-form">         
+                    <input type="email" name="feedback_mail" placeholder="E-posta adresiniz" required>
+                    <textarea name="feedback_text" placeholder="Görüş veya önerinizi yazın..." rows="2" required></textarea>
+                    <button type="submit" class="btn btn-primary">Gönder</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <p>&copy; Bütçe Takip</p>
+    </footer>    
+    
+</body>
+</html>
