@@ -2,9 +2,9 @@
 
 **BütçeX**, kişisel gelir ve giderlerinizi, farklı cüzdanlarınızı ve bütçe hedeflerinizi herhangi bir sunucuya ihtiyaç duymadan, tamamen tarayıcınız (`localStorage`) üzerinden güvenle yönetmenizi sağlayan minimalist bir FinTech web uygulamasıdır.
 
-<!-- YAYINDAN SONRA: bu satırı ve aşağıdaki kapanış satırını sil
+
 **🔗 Canlı Demo:** https://iskaplan.github.io/ButceX/
--->
+
 
 ---
 
@@ -42,7 +42,7 @@
 - [x] **Hafta 6:** Oturum durumu kontrolü, cüzdan bazlı detaylı raporlama ve veri doğrulama
 - [x] **Hafta 7:** Harici finans API entegrasyonu ile Sidebar üzerinden canlı USD, EUR ve Gram Altın takibi
 - [x] **Hafta 8:** Kullanıcı deneyimi (UX) iyileştirmeleri ve şifre güvenliği
-- [ ] **Hafta 9:** Son testler, hata ayıklama, GitHub Pages yayını ve proje sunumu
+- [x] **Hafta 9:** Son testler, hata ayıklama, GitHub Pages yayını ve proje sunumu
 
 ---
 
