@@ -2,6 +2,10 @@
 
 **BütçeX**, kişisel gelir ve giderlerinizi, farklı cüzdanlarınızı ve bütçe hedeflerinizi herhangi bir sunucuya ihtiyaç duymadan, tamamen tarayıcınız (`localStorage`) üzerinden güvenle yönetmenizi sağlayan minimalist bir FinTech web uygulamasıdır.
 
+<!-- YAYINDAN SONRA: bu satırı ve aşağıdaki kapanış satırını sil
+**🔗 Canlı Demo:** https://iskaplan.github.io/ButceX/
+-->
+
 ---
 
 ## 🚀 Öne Çıkan Özellikler
@@ -10,6 +14,11 @@
 - **Dinamik Bakiye Hesaplama:** Gelir ve gider işlemlerine göre cüzdan bazlı ve genel toplam bakiyenin anlık güncellenmesi.
 - **Kalıcı Veri Saklama:** Verilerin `localStorage` mimarisiyle sayfa yenilense dahi tarayıcıda korunması.
 - **Responsive Tasarım:** Masaüstü, tablet ve mobil cihazlarla tam uyumlu esnek arayüz.
+- **Kullanıcı Hesapları:** Kayıt, giriş, "Beni Hatırla", güvenlik sorusuyla şifre yenileme ve her hesaba özel veriler.
+- **Tasarruf Hedefi:** Hedef belirleme, cüzdandan para aktarma ve geri çekme.
+- **Gelişmiş Filtreleme:** Arama, sıralama, kategori ve tarih aralığına göre işlem listeleme.
+- **Canlı Piyasa:** USD, EUR ve gram altın kurları; bağlantı yoksa son kaydedilen kurlar.
+- **Karanlık Mod:** 6 sayfada da çalışan ve tercihi hatırlayan tema.
 
 ---
 
@@ -18,6 +27,8 @@
 - **HTML5** (Semantik sayfa yapısı)
 - **CSS3** (Flexbox, Grid, Responsive Media Queries)
 - **JavaScript (ES6+)** (DOM Manipülasyonu, `localStorage` State Yönetimi)
+- **Web Crypto API** (Şifrelerin PBKDF2-SHA256 ile özetlenerek saklanması)
+- **Currency API** (Canlı USD, EUR ve gram altın kurları)
 
 ---
 
@@ -37,13 +48,13 @@
 
 ## ▶️ Nasıl Çalıştırılır?
 
-**BütçeX**, tamamen istemci taraflı (HTML5, CSS3, Vanilla JS) çalıştığı için harici bir veritabanına, sunucu kurulumuna veya paket yöneticisine (`npm`, `node.js` vb.) ihtiyaç duymaz. Projeyi bilgisayarınızda üç farklı yöntemle çalıştırabilirsiniz:
+**BütçeX**, tamamen istemci taraflı (HTML5, CSS3, Vanilla JS) çalıştığı için harici bir veritabanına, sunucu kurulumuna veya paket yöneticisine (`npm`, `node.js` vb.) ihtiyaç duymaz. Projeyi bilgisayarınızda iki farklı yöntemle çalıştırabilirsiniz:
 
 ### 1. Adım: Projeyi Bilgisayarınıza İndirin
 
 - **Git ile Klonlama:**
   ```bash
-  git clone [https://github.com/iskaplan/ButceX.git](https://github.com/iskaplan/ButceX.git)
+  git clone https://github.com/iskaplan/ButceX.git
   cd ButceX
   ```
 - **ZIP Olarak İndirme:** Sağ üstteki yeşil **`<> Code`** butonuna tıklayıp **`Download ZIP`** seçeneği ile indirin ve klasöre çıkartın.
@@ -55,12 +66,12 @@
 #### Seçenek A: Visual Studio Code + Live Server (Önerilen)
 1. Proje klasörünü **Visual Studio Code** ile açın (`code .`).
 2. Sol menüdeki **Extensions** (`Ctrl + Shift + X`) sekmesinden **Live Server** (Ritwick Dey) eklentisinin kurulu olduğundan emin olun.
-3. `index.html` veya `butceler.html` dosyasına sağ tıklayıp **"Open with Live Server"** seçeneğine tıklayın (veya sağ alt köşedeki **`Go Live`** butonuna basın).
-4. Uygulama tarayıcınızda `http://127.0.0.1:5500/index.html` adresinde otomatik olarak açılacaktır.
+3. `Hafta 9/src/html/index.html` dosyasına sağ tıklayıp **"Open with Live Server"** seçeneğine tıklayın.
+4. Uygulama tarayıcınızda `http://127.0.0.1:5500/Hafta%209/src/html/index.html` adresinde otomatik olarak açılacaktır.
 
 #### Seçenek B: Doğrudan Tarayıcıda Açma (Kurulumsuz)
-1. İndirdiğiniz proje klasörünün içine girin.
-2. `index.html` dosyasına çift tıklayarak Chrome, Edge veya Firefox tarayıcınızda doğrudan açın. _(Tüm `localStorage` fonksiyonları yerel dosya sisteminde de sorunsuz çalışır.)_
+1. İndirdiğiniz proje klasöründe `Hafta 9/src/html` klasörüne girin.
+2. `index.html` dosyasına çift tıklayarak Chrome, Edge veya Firefox tarayıcınızda doğrudan açın.
 
 ---
 
